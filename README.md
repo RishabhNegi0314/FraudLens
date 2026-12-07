@@ -1,4 +1,3 @@
-::: {align="center"}
 # FraudLens
 
 ### Android APK Security Analysis & Malware Risk Assessment
@@ -432,8 +431,8 @@ redistribution restrictions before downloading or using APK samples.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
+
 **FraudLens --- Evidence-backed Android APK analysis**
 
 Built as an evolving research project.
-:::
+
