@@ -1,0 +1,6 @@
+{
+  "name": "FraudLens",
+  "description": "AI-powered Android APK fraud and malware detection platform combining static analysis, Random Forest ML classification, and RAG threat intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

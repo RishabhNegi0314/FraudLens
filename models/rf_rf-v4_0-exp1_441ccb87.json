@@ -1,0 +1,4508 @@
+{
+  "model_id": "rf_rf-v4_0-exp1_441ccb87",
+  "model_version": "rf-v4.0-exp1",
+  "algorithm": "RandomForestClassifier",
+  "implementation": "FraudLens Pure TypeScript CART Random Forest (Gini Impurity + Bootstrap)",
+  "feature_schema_version": "4.0",
+  "feature_names": [
+    "total_normalized_evidence",
+    "severity_critical_count",
+    "severity_high_count",
+    "severity_medium_count",
+    "severity_low_count",
+    "severity_info_count",
+    "source_apk_extraction_count",
+    "source_static_analysis_count",
+    "source_dynamic_analysis_count",
+    "source_external_threat_intel_count",
+    "epistemic_static_indicator_count",
+    "epistemic_heuristic_suspicion_count",
+    "epistemic_observed_behaviour_count",
+    "correlation_records_count",
+    "mean_evidence_confidence",
+    "max_evidence_confidence",
+    "has_sms_capability_evidence",
+    "has_accessibility_evidence",
+    "has_dynamic_code_loading_evidence",
+    "has_reflection_evidence",
+    "has_unprotected_ipc_exposure",
+    "has_ip_or_onion_url_evidence",
+    "dynamic_analysis_available",
+    "target_sdk_version"
+  ],
+  "classes": [
+    "Benign",
+    "Malicious"
+  ],
+  "training_dataset": {
+    "dataset_id": "fraudlens-experimental-benchmark-v1",
+    "dataset_name": "FraudLens Experimental Benchmark Corpus (Binary Anchors + Parameterized Profiles)",
+    "dataset_type": "experimental_synthetic_benchmark",
+    "is_synthetic_experimental": true,
+    "license": "Apache-2.0 Experimental Benchmark (not derived from proprietary Drebin/CICMalDroid/AndroZoo binaries)",
+    "source_notes": "Built from real Stage 2->4 binary APK pipeline extractions plus 16 family-grouped archetypes (including benign OTP-autofill and local IoT hard negatives).",
+    "total_raw_records": 178,
+    "duplicates_removed": 6,
+    "unique_records_used": 172,
+    "train_sample_count": 102,
+    "validation_sample_count": 33,
+    "test_sample_count": 37,
+    "class_distribution": {
+      "Benign": 108,
+      "Malicious": 64
+    },
+    "family_group_count": 16,
+    "leakage_prevention": "SHA-256 exact feature deduplication + family_group-isolated stratified splitting (zero family overlap across train, validation, and held-out test splits).",
+    "unmapped_external_features": []
+  },
+  "training_sample_count": 102,
+  "class_distribution": {
+    "Benign": 62,
+    "Malicious": 40
+  },
+  "hyperparameters": {
+    "nEstimators": 65,
+    "maxDepth": 6,
+    "minSamplesSplit": 3,
+    "minSamplesLeaf": 1,
+    "maxFeatures": 5,
+    "bootstrap": true,
+    "classWeight": "balanced",
+    "randomSeed": 20261206
+  },
+  "evaluation_metrics": {
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "f1_score": 1,
+    "roc_auc": 1,
+    "false_positive_rate": 0,
+    "false_negative_rate": 0,
+    "confusion_matrix": {
+      "labels": [
+        "Benign",
+        "Malicious"
+      ],
+      "true_negative": 24,
+      "false_positive": 0,
+      "false_negative": 0,
+      "true_positive": 13
+    },
+    "per_class": {
+      "Benign": {
+        "precision": 1,
+        "recall": 1,
+        "f1_score": 1,
+        "support": 24
+      },
+      "Malicious": {
+        "precision": 1,
+        "recall": 1,
+        "f1_score": 1,
+        "support": 13
+      }
+    },
+    "test_sample_count": 37,
+    "validation_sample_count": 33,
+    "accuracy_limitation_note": "Accuracy alone is insufficient in Android malware detection due to real-world class imbalance (benign apps vastly outnumber malware in app stores, creating the base-rate paradox) and asymmetric error costs: a false negative allows malicious software onto a device, whereas a false positive causes analyst triage friction. Precision, Recall, F1, FPR, FNR, and ROC-AUC must be evaluated together."
+  },
+  "feature_importance": [
+    {
+      "index": 11,
+      "name": "epistemic_heuristic_suspicion_count",
+      "importance": 0.242063
+    },
+    {
+      "index": 2,
+      "name": "severity_high_count",
+      "importance": 0.200721
+    },
+    {
+      "index": 0,
+      "name": "total_normalized_evidence",
+      "importance": 0.15137
+    },
+    {
+      "index": 13,
+      "name": "correlation_records_count",
+      "importance": 0.129107
+    },
+    {
+      "index": 7,
+      "name": "source_static_analysis_count",
+      "importance": 0.110211
+    },
+    {
+      "index": 23,
+      "name": "target_sdk_version",
+      "importance": 0.05363
+    },
+    {
+      "index": 21,
+      "name": "has_ip_or_onion_url_evidence",
+      "importance": 0.026181
+    },
+    {
+      "index": 8,
+      "name": "source_dynamic_analysis_count",
+      "importance": 0.023764
+    },
+    {
+      "index": 16,
+      "name": "has_sms_capability_evidence",
+      "importance": 0.019566
+    },
+    {
+      "index": 3,
+      "name": "severity_medium_count",
+      "importance": 0.017257
+    },
+    {
+      "index": 4,
+      "name": "severity_low_count",
+      "importance": 0.008165
+    },
+    {
+      "index": 22,
+      "name": "dynamic_analysis_available",
+      "importance": 0.005218
+    },
+    {
+      "index": 14,
+      "name": "mean_evidence_confidence",
+      "importance": 0.004509
+    },
+    {
+      "index": 12,
+      "name": "epistemic_observed_behaviour_count",
+      "importance": 0.002935
+    },
+    {
+      "index": 5,
+      "name": "severity_info_count",
+      "importance": 0.002687
+    },
+    {
+      "index": 17,
+      "name": "has_accessibility_evidence",
+      "importance": 0.001885
+    },
+    {
+      "index": 6,
+      "name": "source_apk_extraction_count",
+      "importance": 0.000454
+    },
+    {
+      "index": 19,
+      "name": "has_reflection_evidence",
+      "importance": 0.000184
+    },
+    {
+      "index": 10,
+      "name": "epistemic_static_indicator_count",
+      "importance": 0.000091
+    },
+    {
+      "index": 1,
+      "name": "severity_critical_count",
+      "importance": 0
+    },
+    {
+      "index": 9,
+      "name": "source_external_threat_intel_count",
+      "importance": 0
+    },
+    {
+      "index": 15,
+      "name": "max_evidence_confidence",
+      "importance": 0
+    },
+    {
+      "index": 18,
+      "name": "has_dynamic_code_loading_evidence",
+      "importance": 0
+    },
+    {
+      "index": 20,
+      "name": "has_unprotected_ipc_exposure",
+      "importance": 0
+    }
+  ],
+  "trained_at": "2026-12-07T08:04:26.757Z",
+  "random_seed": 20261206,
+  "limitations": [
+    "Trained on FraudLens Experimental Benchmark Corpus (binary APK pipeline anchors + parameterized archetypes), NOT wild Drebin/CICMalDroid/AndroZoo binaries. Metrics reflect benchmark separation and do not prove real-world wild malware generalization.",
+    "Model operates strictly on the 24 Stage 4 normalized aggregate features; it cannot inspect raw opcode sequences, cryptographic certificate validity, or unparsed native ELF binaries.",
+    "Class probabilities represent uncalibrated mean leaf vote proportions across CART trees rather than Platt-scaled or isotonic-calibrated posterior probabilities.",
+    "Static-only scans set dynamic_analysis_available=0 and dynamic counts to 0, which limits visibility into runtime-loaded payloads unless a sandbox dynamic report is imported."
+  ],
+  "trees": [
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        55.112903,
+        44.625
+      ],
+      "sampleCounts": [
+        67,
+        35
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          55.112903,
+          1.275
+        ],
+        "sampleCounts": [
+          67,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            51.822581,
+            0
+          ],
+          "sampleCounts": [
+            63,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 3,
+          "threshold": 1.5,
+          "classWeights": [
+            3.290323,
+            1.275
+          ],
+          "sampleCounts": [
+            4,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              3.290323,
+              0
+            ],
+            "sampleCounts": [
+              4,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              1.275
+            ],
+            "sampleCounts": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          43.35
+        ],
+        "sampleCounts": [
+          0,
+          34
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 8,
+      "threshold": 0.5,
+      "classWeights": [
+        49.354839,
+        53.55
+      ],
+      "sampleCounts": [
+        60,
+        42
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          36.193548,
+          0
+        ],
+        "sampleCounts": [
+          44,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 7,
+        "threshold": 6.5,
+        "classWeights": [
+          13.16129,
+          53.55
+        ],
+        "sampleCounts": [
+          16,
+          42
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 14,
+          "threshold": 0.8166,
+          "classWeights": [
+            13.16129,
+            3.825
+          ],
+          "sampleCounts": [
+            16,
+            3
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              3.825
+            ],
+            "sampleCounts": [
+              0,
+              3
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              13.16129,
+              0
+            ],
+            "sampleCounts": [
+              16,
+              0
+            ]
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            49.725
+          ],
+          "sampleCounts": [
+            0,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          51.822581,
+          1.275
+        ],
+        "sampleCounts": [
+          63,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            48.532258,
+            0
+          ],
+          "sampleCounts": [
+            59,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 17,
+          "threshold": 0.5,
+          "classWeights": [
+            3.290323,
+            1.275
+          ],
+          "sampleCounts": [
+            4,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              1.275
+            ],
+            "sampleCounts": [
+              0,
+              1
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              3.290323,
+              0
+            ],
+            "sampleCounts": [
+              4,
+              0
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          48.45
+        ],
+        "sampleCounts": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 22,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          52.275
+        ],
+        "sampleCounts": [
+          1,
+          41
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            52.275
+          ],
+          "sampleCounts": [
+            0,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        53.467742,
+        47.175
+      ],
+      "sampleCounts": [
+        65,
+        37
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          51,
+          5.1
+        ],
+        "sampleCounts": [
+          62,
+          4
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            50.177419,
+            0
+          ],
+          "sampleCounts": [
+            61,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 16,
+          "threshold": 0.5,
+          "classWeights": [
+            0.822581,
+            5.1
+          ],
+          "sampleCounts": [
+            1,
+            4
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0.822581,
+              0
+            ],
+            "sampleCounts": [
+              1,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              5.1
+            ],
+            "sampleCounts": [
+              0,
+              4
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2,
+        "classWeights": [
+          2.467742,
+          42.075
+        ],
+        "sampleCounts": [
+          3,
+          33
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            42.075
+          ],
+          "sampleCounts": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        58.403226,
+        39.525
+      ],
+      "sampleCounts": [
+        71,
+        31
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 16,
+        "threshold": 0.5,
+        "classWeights": [
+          58.403226,
+          1.275
+        ],
+        "sampleCounts": [
+          71,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            52.645161,
+            0
+          ],
+          "sampleCounts": [
+            64,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 2,
+          "threshold": 1.5,
+          "classWeights": [
+            5.758065,
+            1.275
+          ],
+          "sampleCounts": [
+            7,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              5.758065,
+              0
+            ],
+            "sampleCounts": [
+              7,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              1.275
+            ],
+            "sampleCounts": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          38.25
+        ],
+        "sampleCounts": [
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        55.935484,
+        43.35
+      ],
+      "sampleCounts": [
+        68,
+        34
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          55.935484,
+          0
+        ],
+        "sampleCounts": [
+          68,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          43.35
+        ],
+        "sampleCounts": [
+          0,
+          34
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          3.290323,
+          48.45
+        ],
+        "sampleCounts": [
+          4,
+          38
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            3.290323,
+            0
+          ],
+          "sampleCounts": [
+            4,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            48.45
+          ],
+          "sampleCounts": [
+            0,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 23,
+      "threshold": 32,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 8,
+        "threshold": 0.5,
+        "classWeights": [
+          5.758065,
+          52.275
+        ],
+        "sampleCounts": [
+          7,
+          41
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            5.758065,
+            0
+          ],
+          "sampleCounts": [
+            7,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            52.275
+          ],
+          "sampleCounts": [
+            0,
+            41
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          44.419355,
+          0
+        ],
+        "sampleCounts": [
+          54,
+          0
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        44.419355,
+        61.2
+      ],
+      "sampleCounts": [
+        54,
+        48
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 10,
+        "threshold": 4.5,
+        "classWeights": [
+          44.419355,
+          1.275
+        ],
+        "sampleCounts": [
+          54,
+          1
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 11,
+          "threshold": 2,
+          "classWeights": [
+            13.983871,
+            1.275
+          ],
+          "sampleCounts": [
+            17,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              10.693548,
+              0
+            ],
+            "sampleCounts": [
+              13,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": false,
+            "featureIndex": 17,
+            "threshold": 0.5,
+            "classWeights": [
+              3.290323,
+              1.275
+            ],
+            "sampleCounts": [
+              4,
+              1
+            ],
+            "left": {
+              "isLeaf": true,
+              "classWeights": [
+                0,
+                1.275
+              ],
+              "sampleCounts": [
+                0,
+                1
+              ]
+            },
+            "right": {
+              "isLeaf": true,
+              "classWeights": [
+                3.290323,
+                0
+              ],
+              "sampleCounts": [
+                4,
+                0
+              ]
+            }
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            30.435484,
+            0
+          ],
+          "sampleCounts": [
+            37,
+            0
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          59.925
+        ],
+        "sampleCounts": [
+          0,
+          47
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        59.225806,
+        38.25
+      ],
+      "sampleCounts": [
+        72,
+        30
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          57.580645,
+          0
+        ],
+        "sampleCounts": [
+          70,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 23,
+        "threshold": 32.5,
+        "classWeights": [
+          1.645161,
+          38.25
+        ],
+        "sampleCounts": [
+          2,
+          30
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            38.25
+          ],
+          "sampleCounts": [
+            0,
+            30
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 4,
+      "threshold": 1.5,
+      "classWeights": [
+        48.532258,
+        54.825
+      ],
+      "sampleCounts": [
+        59,
+        43
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          25.5,
+          0
+        ],
+        "sampleCounts": [
+          31,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2,
+        "classWeights": [
+          23.032258,
+          54.825
+        ],
+        "sampleCounts": [
+          28,
+          43
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            22.209677,
+            0
+          ],
+          "sampleCounts": [
+            27,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 16,
+          "threshold": 0.5,
+          "classWeights": [
+            0.822581,
+            54.825
+          ],
+          "sampleCounts": [
+            1,
+            43
+          ],
+          "left": {
+            "isLeaf": false,
+            "featureIndex": 6,
+            "threshold": 1.5,
+            "classWeights": [
+              0.822581,
+              8.925
+            ],
+            "sampleCounts": [
+              1,
+              7
+            ],
+            "left": {
+              "isLeaf": true,
+              "classWeights": [
+                0.822581,
+                0
+              ],
+              "sampleCounts": [
+                1,
+                0
+              ]
+            },
+            "right": {
+              "isLeaf": true,
+              "classWeights": [
+                0,
+                8.925
+              ],
+              "sampleCounts": [
+                0,
+                7
+              ]
+            }
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              45.9
+            ],
+            "sampleCounts": [
+              0,
+              36
+            ]
+          }
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 4,
+      "threshold": 1.5,
+      "classWeights": [
+        47.709677,
+        56.1
+      ],
+      "sampleCounts": [
+        58,
+        44
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 2.5,
+        "classWeights": [
+          14.806452,
+          1.275
+        ],
+        "sampleCounts": [
+          18,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            14.806452,
+            0
+          ],
+          "sampleCounts": [
+            18,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            1.275
+          ],
+          "sampleCounts": [
+            0,
+            1
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 23,
+        "threshold": 32,
+        "classWeights": [
+          32.903226,
+          54.825
+        ],
+        "sampleCounts": [
+          40,
+          43
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 0,
+          "threshold": 6,
+          "classWeights": [
+            0.822581,
+            54.825
+          ],
+          "sampleCounts": [
+            1,
+            43
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0.822581,
+              0
+            ],
+            "sampleCounts": [
+              1,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              54.825
+            ],
+            "sampleCounts": [
+              0,
+              43
+            ]
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            32.080645,
+            0
+          ],
+          "sampleCounts": [
+            39,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        46.064516,
+        58.65
+      ],
+      "sampleCounts": [
+        56,
+        46
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          45.241935,
+          0
+        ],
+        "sampleCounts": [
+          55,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 0,
+        "threshold": 7.5,
+        "classWeights": [
+          0.822581,
+          58.65
+        ],
+        "sampleCounts": [
+          1,
+          46
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            1.275
+          ],
+          "sampleCounts": [
+            1,
+            1
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            57.375
+          ],
+          "sampleCounts": [
+            0,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 23,
+      "threshold": 32,
+      "classWeights": [
+        48.532258,
+        54.825
+      ],
+      "sampleCounts": [
+        59,
+        43
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          4.935484,
+          54.825
+        ],
+        "sampleCounts": [
+          6,
+          43
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            4.935484,
+            0
+          ],
+          "sampleCounts": [
+            6,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            54.825
+          ],
+          "sampleCounts": [
+            0,
+            43
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          43.596774,
+          0
+        ],
+        "sampleCounts": [
+          53,
+          0
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 14,
+        "threshold": 0.8166,
+        "classWeights": [
+          51.822581,
+          3.825
+        ],
+        "sampleCounts": [
+          63,
+          3
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 22,
+          "threshold": 0.5,
+          "classWeights": [
+            0.822581,
+            3.825
+          ],
+          "sampleCounts": [
+            1,
+            3
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0.822581,
+              0
+            ],
+            "sampleCounts": [
+              1,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              3.825
+            ],
+            "sampleCounts": [
+              0,
+              3
+            ]
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            51,
+            0
+          ],
+          "sampleCounts": [
+            62,
+            0
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 12,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          44.625
+        ],
+        "sampleCounts": [
+          1,
+          35
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            44.625
+          ],
+          "sampleCounts": [
+            0,
+            35
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        55.935484,
+        43.35
+      ],
+      "sampleCounts": [
+        68,
+        34
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2.5,
+        "classWeights": [
+          54.290323,
+          1.275
+        ],
+        "sampleCounts": [
+          66,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            54.290323,
+            0
+          ],
+          "sampleCounts": [
+            66,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            1.275
+          ],
+          "sampleCounts": [
+            0,
+            1
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1,
+        "classWeights": [
+          1.645161,
+          42.075
+        ],
+        "sampleCounts": [
+          2,
+          33
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            42.075
+          ],
+          "sampleCounts": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 16,
+      "threshold": 0.5,
+      "classWeights": [
+        49.354839,
+        53.55
+      ],
+      "sampleCounts": [
+        60,
+        42
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 2.5,
+        "classWeights": [
+          41.129032,
+          11.475
+        ],
+        "sampleCounts": [
+          50,
+          9
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            41.129032,
+            0
+          ],
+          "sampleCounts": [
+            50,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            11.475
+          ],
+          "sampleCounts": [
+            0,
+            9
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          8.225806,
+          42.075
+        ],
+        "sampleCounts": [
+          10,
+          33
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            8.225806,
+            0
+          ],
+          "sampleCounts": [
+            10,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            42.075
+          ],
+          "sampleCounts": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 16,
+      "threshold": 0.5,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 2,
+        "classWeights": [
+          50.177419,
+          2.55
+        ],
+        "sampleCounts": [
+          61,
+          2
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            50.177419,
+            0
+          ],
+          "sampleCounts": [
+            61,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            2.55
+          ],
+          "sampleCounts": [
+            0,
+            2
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          2.467742,
+          45.9
+        ],
+        "sampleCounts": [
+          3,
+          36
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            45.9
+          ],
+          "sampleCounts": [
+            0,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        48.532258,
+        54.825
+      ],
+      "sampleCounts": [
+        59,
+        43
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          48.532258,
+          0
+        ],
+        "sampleCounts": [
+          59,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          54.825
+        ],
+        "sampleCounts": [
+          0,
+          43
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        46.064516,
+        58.65
+      ],
+      "sampleCounts": [
+        56,
+        46
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 22,
+        "threshold": 0.5,
+        "classWeights": [
+          41.129032,
+          2.55
+        ],
+        "sampleCounts": [
+          50,
+          2
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            31.258065,
+            0
+          ],
+          "sampleCounts": [
+            38,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 5,
+          "threshold": 1.5,
+          "classWeights": [
+            9.870968,
+            2.55
+          ],
+          "sampleCounts": [
+            12,
+            2
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              2.55
+            ],
+            "sampleCounts": [
+              0,
+              2
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              9.870968,
+              0
+            ],
+            "sampleCounts": [
+              12,
+              0
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 0,
+        "threshold": 8.5,
+        "classWeights": [
+          4.935484,
+          56.1
+        ],
+        "sampleCounts": [
+          6,
+          44
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            4.935484,
+            0
+          ],
+          "sampleCounts": [
+            6,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            56.1
+          ],
+          "sampleCounts": [
+            0,
+            44
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 9,
+      "classWeights": [
+        56.758065,
+        42.075
+      ],
+      "sampleCounts": [
+        69,
+        33
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 5,
+        "threshold": 1.5,
+        "classWeights": [
+          56.758065,
+          2.55
+        ],
+        "sampleCounts": [
+          69,
+          2
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            1.275
+          ],
+          "sampleCounts": [
+            0,
+            1
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 10,
+          "threshold": 4.5,
+          "classWeights": [
+            56.758065,
+            1.275
+          ],
+          "sampleCounts": [
+            69,
+            1
+          ],
+          "left": {
+            "isLeaf": false,
+            "featureIndex": 0,
+            "threshold": 7.5,
+            "classWeights": [
+              13.983871,
+              1.275
+            ],
+            "sampleCounts": [
+              17,
+              1
+            ],
+            "left": {
+              "isLeaf": true,
+              "classWeights": [
+                13.983871,
+                0
+              ],
+              "sampleCounts": [
+                17,
+                0
+              ]
+            },
+            "right": {
+              "isLeaf": true,
+              "classWeights": [
+                0,
+                1.275
+              ],
+              "sampleCounts": [
+                0,
+                1
+              ]
+            }
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              42.774194,
+              0
+            ],
+            "sampleCounts": [
+              52,
+              0
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          39.525
+        ],
+        "sampleCounts": [
+          0,
+          31
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        45.241935,
+        59.925
+      ],
+      "sampleCounts": [
+        55,
+        47
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          44.419355,
+          2.55
+        ],
+        "sampleCounts": [
+          54,
+          2
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            42.774194,
+            0
+          ],
+          "sampleCounts": [
+            52,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 22,
+          "threshold": 0.5,
+          "classWeights": [
+            1.645161,
+            2.55
+          ],
+          "sampleCounts": [
+            2,
+            2
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              1.645161,
+              0
+            ],
+            "sampleCounts": [
+              2,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              2.55
+            ],
+            "sampleCounts": [
+              0,
+              2
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1,
+        "classWeights": [
+          0.822581,
+          57.375
+        ],
+        "sampleCounts": [
+          1,
+          45
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            57.375
+          ],
+          "sampleCounts": [
+            0,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51.822581,
+          0
+        ],
+        "sampleCounts": [
+          63,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 22,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          48.45
+        ],
+        "sampleCounts": [
+          1,
+          38
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            48.45
+          ],
+          "sampleCounts": [
+            0,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        59.225806,
+        38.25
+      ],
+      "sampleCounts": [
+        72,
+        30
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          55.112903,
+          0
+        ],
+        "sampleCounts": [
+          67,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 0,
+        "threshold": 7.5,
+        "classWeights": [
+          4.112903,
+          38.25
+        ],
+        "sampleCounts": [
+          5,
+          30
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            4.112903,
+            0
+          ],
+          "sampleCounts": [
+            5,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            38.25
+          ],
+          "sampleCounts": [
+            0,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 23,
+      "threshold": 32,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 7,
+        "threshold": 4.5,
+        "classWeights": [
+          3.290323,
+          48.45
+        ],
+        "sampleCounts": [
+          4,
+          38
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            3.290323,
+            0
+          ],
+          "sampleCounts": [
+            4,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            48.45
+          ],
+          "sampleCounts": [
+            0,
+            38
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 21,
+      "threshold": 0.5,
+      "classWeights": [
+        49.354839,
+        53.55
+      ],
+      "sampleCounts": [
+        60,
+        42
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          49.354839,
+          1.275
+        ],
+        "sampleCounts": [
+          60,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            46.887097,
+            0
+          ],
+          "sampleCounts": [
+            57,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            1.275
+          ],
+          "sampleCounts": [
+            3,
+            1
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          52.275
+        ],
+        "sampleCounts": [
+          0,
+          41
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        47.709677,
+        56.1
+      ],
+      "sampleCounts": [
+        58,
+        44
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          45.241935,
+          0
+        ],
+        "sampleCounts": [
+          55,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 22,
+        "threshold": 0.5,
+        "classWeights": [
+          2.467742,
+          56.1
+        ],
+        "sampleCounts": [
+          3,
+          44
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            56.1
+          ],
+          "sampleCounts": [
+            0,
+            44
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        46.887097,
+        57.375
+      ],
+      "sampleCounts": [
+        57,
+        45
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          46.064516,
+          0
+        ],
+        "sampleCounts": [
+          56,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          0.822581,
+          57.375
+        ],
+        "sampleCounts": [
+          1,
+          45
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            57.375
+          ],
+          "sampleCounts": [
+            0,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2,
+      "classWeights": [
+        51,
+        51
+      ],
+      "sampleCounts": [
+        62,
+        40
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 1.5,
+        "classWeights": [
+          1.645161,
+          51
+        ],
+        "sampleCounts": [
+          2,
+          40
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            51
+          ],
+          "sampleCounts": [
+            0,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 12,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          52.275
+        ],
+        "sampleCounts": [
+          1,
+          41
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            52.275
+          ],
+          "sampleCounts": [
+            0,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        49.354839,
+        53.55
+      ],
+      "sampleCounts": [
+        60,
+        42
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          49.354839,
+          0
+        ],
+        "sampleCounts": [
+          60,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          53.55
+        ],
+        "sampleCounts": [
+          0,
+          42
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 9,
+      "classWeights": [
+        51,
+        51
+      ],
+      "sampleCounts": [
+        62,
+        40
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          51,
+          3.825
+        ],
+        "sampleCounts": [
+          62,
+          3
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            50.177419,
+            0
+          ],
+          "sampleCounts": [
+            61,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 22,
+          "threshold": 0.5,
+          "classWeights": [
+            0.822581,
+            3.825
+          ],
+          "sampleCounts": [
+            1,
+            3
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0.822581,
+              0
+            ],
+            "sampleCounts": [
+              1,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              3.825
+            ],
+            "sampleCounts": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          47.175
+        ],
+        "sampleCounts": [
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 9,
+      "classWeights": [
+        39.483871,
+        68.85
+      ],
+      "sampleCounts": [
+        48,
+        54
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          39.483871,
+          1.275
+        ],
+        "sampleCounts": [
+          48,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            37.83871,
+            0
+          ],
+          "sampleCounts": [
+            46,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 16,
+          "threshold": 0.5,
+          "classWeights": [
+            1.645161,
+            1.275
+          ],
+          "sampleCounts": [
+            2,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              1.645161,
+              0
+            ],
+            "sampleCounts": [
+              2,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              1.275
+            ],
+            "sampleCounts": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          67.575
+        ],
+        "sampleCounts": [
+          0,
+          53
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 3,
+      "threshold": 2.5,
+      "classWeights": [
+        54.290323,
+        45.9
+      ],
+      "sampleCounts": [
+        66,
+        36
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          51.822581,
+          7.65
+        ],
+        "sampleCounts": [
+          63,
+          6
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            51.822581,
+            0
+          ],
+          "sampleCounts": [
+            63,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            7.65
+          ],
+          "sampleCounts": [
+            0,
+            6
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 23,
+        "threshold": 32,
+        "classWeights": [
+          2.467742,
+          38.25
+        ],
+        "sampleCounts": [
+          3,
+          30
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            38.25
+          ],
+          "sampleCounts": [
+            0,
+            30
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        46.887097,
+        57.375
+      ],
+      "sampleCounts": [
+        57,
+        45
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          44.419355,
+          0
+        ],
+        "sampleCounts": [
+          54,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 1.5,
+        "classWeights": [
+          2.467742,
+          57.375
+        ],
+        "sampleCounts": [
+          3,
+          45
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            57.375
+          ],
+          "sampleCounts": [
+            0,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        51,
+        51
+      ],
+      "sampleCounts": [
+        62,
+        40
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51,
+          0
+        ],
+        "sampleCounts": [
+          62,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          51
+        ],
+        "sampleCounts": [
+          0,
+          40
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          47.709677,
+          0
+        ],
+        "sampleCounts": [
+          58,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 1.5,
+        "classWeights": [
+          2.467742,
+          52.275
+        ],
+        "sampleCounts": [
+          3,
+          41
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            52.275
+          ],
+          "sampleCounts": [
+            0,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          48.532258,
+          0
+        ],
+        "sampleCounts": [
+          59,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 12,
+        "threshold": 0.5,
+        "classWeights": [
+          1.645161,
+          52.275
+        ],
+        "sampleCounts": [
+          2,
+          41
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            52.275
+          ],
+          "sampleCounts": [
+            0,
+            41
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        46.887097,
+        57.375
+      ],
+      "sampleCounts": [
+        57,
+        45
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          46.064516,
+          0
+        ],
+        "sampleCounts": [
+          56,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2.5,
+        "classWeights": [
+          0.822581,
+          57.375
+        ],
+        "sampleCounts": [
+          1,
+          45
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            57.375
+          ],
+          "sampleCounts": [
+            0,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51.822581,
+          0
+        ],
+        "sampleCounts": [
+          63,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          49.725
+        ],
+        "sampleCounts": [
+          0,
+          39
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        45.241935,
+        59.925
+      ],
+      "sampleCounts": [
+        55,
+        47
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          44.419355,
+          0
+        ],
+        "sampleCounts": [
+          54,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 19,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          59.925
+        ],
+        "sampleCounts": [
+          1,
+          47
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            1.275
+          ],
+          "sampleCounts": [
+            1,
+            1
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            58.65
+          ],
+          "sampleCounts": [
+            0,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        46.064516,
+        58.65
+      ],
+      "sampleCounts": [
+        56,
+        46
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          46.064516,
+          0
+        ],
+        "sampleCounts": [
+          56,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          58.65
+        ],
+        "sampleCounts": [
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51.822581,
+          0
+        ],
+        "sampleCounts": [
+          63,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          49.725
+        ],
+        "sampleCounts": [
+          0,
+          39
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51.822581,
+          0
+        ],
+        "sampleCounts": [
+          63,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          49.725
+        ],
+        "sampleCounts": [
+          0,
+          39
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        55.112903,
+        44.625
+      ],
+      "sampleCounts": [
+        67,
+        35
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          54.290323,
+          0
+        ],
+        "sampleCounts": [
+          66,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 23,
+        "threshold": 32.5,
+        "classWeights": [
+          0.822581,
+          44.625
+        ],
+        "sampleCounts": [
+          1,
+          35
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            44.625
+          ],
+          "sampleCounts": [
+            0,
+            35
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        53.467742,
+        47.175
+      ],
+      "sampleCounts": [
+        65,
+        37
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          53.467742,
+          0
+        ],
+        "sampleCounts": [
+          65,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          47.175
+        ],
+        "sampleCounts": [
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        47.709677,
+        56.1
+      ],
+      "sampleCounts": [
+        58,
+        44
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          46.064516,
+          0
+        ],
+        "sampleCounts": [
+          56,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 7,
+        "threshold": 6.5,
+        "classWeights": [
+          1.645161,
+          56.1
+        ],
+        "sampleCounts": [
+          2,
+          44
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 14,
+          "threshold": 0.8182,
+          "classWeights": [
+            1.645161,
+            1.275
+          ],
+          "sampleCounts": [
+            2,
+            1
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              1.275
+            ],
+            "sampleCounts": [
+              0,
+              1
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              1.645161,
+              0
+            ],
+            "sampleCounts": [
+              2,
+              0
+            ]
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            54.825
+          ],
+          "sampleCounts": [
+            0,
+            43
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        52.645161,
+        48.45
+      ],
+      "sampleCounts": [
+        64,
+        38
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          52.645161,
+          0
+        ],
+        "sampleCounts": [
+          64,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          48.45
+        ],
+        "sampleCounts": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        48.532258,
+        54.825
+      ],
+      "sampleCounts": [
+        59,
+        43
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          47.709677,
+          0
+        ],
+        "sampleCounts": [
+          58,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 1.5,
+        "classWeights": [
+          0.822581,
+          54.825
+        ],
+        "sampleCounts": [
+          1,
+          43
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            54.825
+          ],
+          "sampleCounts": [
+            0,
+            43
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        46.064516,
+        58.65
+      ],
+      "sampleCounts": [
+        56,
+        46
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          45.241935,
+          0
+        ],
+        "sampleCounts": [
+          55,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 0,
+        "threshold": 7,
+        "classWeights": [
+          0.822581,
+          58.65
+        ],
+        "sampleCounts": [
+          1,
+          46
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            58.65
+          ],
+          "sampleCounts": [
+            0,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 8,
+      "threshold": 0.5,
+      "classWeights": [
+        55.112903,
+        44.625
+      ],
+      "sampleCounts": [
+        67,
+        35
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          44.419355,
+          0
+        ],
+        "sampleCounts": [
+          54,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2,
+        "classWeights": [
+          10.693548,
+          44.625
+        ],
+        "sampleCounts": [
+          13,
+          35
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            10.693548,
+            0
+          ],
+          "sampleCounts": [
+            13,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            44.625
+          ],
+          "sampleCounts": [
+            0,
+            35
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        54.290323,
+        45.9
+      ],
+      "sampleCounts": [
+        66,
+        36
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2.5,
+        "classWeights": [
+          53.467742,
+          2.55
+        ],
+        "sampleCounts": [
+          65,
+          2
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            51,
+            0
+          ],
+          "sampleCounts": [
+            62,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 17,
+          "threshold": 0.5,
+          "classWeights": [
+            2.467742,
+            2.55
+          ],
+          "sampleCounts": [
+            3,
+            2
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              2.55
+            ],
+            "sampleCounts": [
+              0,
+              2
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              2.467742,
+              0
+            ],
+            "sampleCounts": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 2,
+        "threshold": 1.5,
+        "classWeights": [
+          0.822581,
+          43.35
+        ],
+        "sampleCounts": [
+          1,
+          34
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            43.35
+          ],
+          "sampleCounts": [
+            0,
+            34
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2,
+      "classWeights": [
+        45.241935,
+        59.925
+      ],
+      "sampleCounts": [
+        55,
+        47
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          45.241935,
+          0
+        ],
+        "sampleCounts": [
+          55,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          59.925
+        ],
+        "sampleCounts": [
+          0,
+          47
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          50.177419,
+          0
+        ],
+        "sampleCounts": [
+          61,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 12,
+        "threshold": 0.5,
+        "classWeights": [
+          1.645161,
+          49.725
+        ],
+        "sampleCounts": [
+          2,
+          39
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            49.725
+          ],
+          "sampleCounts": [
+            0,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2,
+      "classWeights": [
+        45.241935,
+        59.925
+      ],
+      "sampleCounts": [
+        55,
+        47
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          43.596774,
+          0
+        ],
+        "sampleCounts": [
+          53,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 3,
+        "threshold": 1.5,
+        "classWeights": [
+          1.645161,
+          59.925
+        ],
+        "sampleCounts": [
+          2,
+          47
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            1.645161,
+            0
+          ],
+          "sampleCounts": [
+            2,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            59.925
+          ],
+          "sampleCounts": [
+            0,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        56.758065,
+        42.075
+      ],
+      "sampleCounts": [
+        69,
+        33
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          56.758065,
+          0
+        ],
+        "sampleCounts": [
+          69,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          42.075
+        ],
+        "sampleCounts": [
+          0,
+          33
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 0,
+      "threshold": 8.5,
+      "classWeights": [
+        44.419355,
+        61.2
+      ],
+      "sampleCounts": [
+        54,
+        48
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 5,
+        "threshold": 1.5,
+        "classWeights": [
+          44.419355,
+          1.275
+        ],
+        "sampleCounts": [
+          54,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            1.275
+          ],
+          "sampleCounts": [
+            0,
+            1
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            44.419355,
+            0
+          ],
+          "sampleCounts": [
+            54,
+            0
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          59.925
+        ],
+        "sampleCounts": [
+          0,
+          47
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 11,
+      "threshold": 2.5,
+      "classWeights": [
+        48.532258,
+        54.825
+      ],
+      "sampleCounts": [
+        59,
+        43
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          48.532258,
+          0
+        ],
+        "sampleCounts": [
+          59,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          54.825
+        ],
+        "sampleCounts": [
+          0,
+          43
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 7,
+      "threshold": 6.5,
+      "classWeights": [
+        51.822581,
+        49.725
+      ],
+      "sampleCounts": [
+        63,
+        39
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 11,
+        "threshold": 2.5,
+        "classWeights": [
+          50.177419,
+          1.275
+        ],
+        "sampleCounts": [
+          61,
+          1
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            50.177419,
+            0
+          ],
+          "sampleCounts": [
+            61,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            1.275
+          ],
+          "sampleCounts": [
+            0,
+            1
+          ]
+        }
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 7,
+        "threshold": 7.5,
+        "classWeights": [
+          1.645161,
+          48.45
+        ],
+        "sampleCounts": [
+          2,
+          38
+        ],
+        "left": {
+          "isLeaf": false,
+          "featureIndex": 3,
+          "threshold": 2,
+          "classWeights": [
+            1.645161,
+            8.925
+          ],
+          "sampleCounts": [
+            2,
+            7
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              1.645161,
+              0
+            ],
+            "sampleCounts": [
+              2,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              8.925
+            ],
+            "sampleCounts": [
+              0,
+              7
+            ]
+          }
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            39.525
+          ],
+          "sampleCounts": [
+            0,
+            31
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        55.935484,
+        43.35
+      ],
+      "sampleCounts": [
+        68,
+        34
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          55.112903,
+          0
+        ],
+        "sampleCounts": [
+          67,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 21,
+        "threshold": 0.5,
+        "classWeights": [
+          0.822581,
+          43.35
+        ],
+        "sampleCounts": [
+          1,
+          34
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            1.275
+          ],
+          "sampleCounts": [
+            1,
+            1
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            42.075
+          ],
+          "sampleCounts": [
+            0,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        56.758065,
+        42.075
+      ],
+      "sampleCounts": [
+        69,
+        33
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          55.935484,
+          0
+        ],
+        "sampleCounts": [
+          68,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 14,
+        "threshold": 0.85955,
+        "classWeights": [
+          0.822581,
+          42.075
+        ],
+        "sampleCounts": [
+          1,
+          33
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            42.075
+          ],
+          "sampleCounts": [
+            0,
+            33
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0.822581,
+            0
+          ],
+          "sampleCounts": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 13,
+      "threshold": 1.5,
+      "classWeights": [
+        50.177419,
+        52.275
+      ],
+      "sampleCounts": [
+        61,
+        41
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          50.177419,
+          0
+        ],
+        "sampleCounts": [
+          61,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          52.275
+        ],
+        "sampleCounts": [
+          0,
+          41
+        ]
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 2,
+      "threshold": 1.5,
+      "classWeights": [
+        54.290323,
+        45.9
+      ],
+      "sampleCounts": [
+        66,
+        36
+      ],
+      "left": {
+        "isLeaf": true,
+        "classWeights": [
+          51.822581,
+          0
+        ],
+        "sampleCounts": [
+          63,
+          0
+        ]
+      },
+      "right": {
+        "isLeaf": false,
+        "featureIndex": 8,
+        "threshold": 0.5,
+        "classWeights": [
+          2.467742,
+          45.9
+        ],
+        "sampleCounts": [
+          3,
+          36
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            2.467742,
+            0
+          ],
+          "sampleCounts": [
+            3,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": true,
+          "classWeights": [
+            0,
+            45.9
+          ],
+          "sampleCounts": [
+            0,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "isLeaf": false,
+      "featureIndex": 21,
+      "threshold": 0.5,
+      "classWeights": [
+        55.112903,
+        44.625
+      ],
+      "sampleCounts": [
+        67,
+        35
+      ],
+      "left": {
+        "isLeaf": false,
+        "featureIndex": 13,
+        "threshold": 1.5,
+        "classWeights": [
+          55.112903,
+          7.65
+        ],
+        "sampleCounts": [
+          67,
+          6
+        ],
+        "left": {
+          "isLeaf": true,
+          "classWeights": [
+            52.645161,
+            0
+          ],
+          "sampleCounts": [
+            64,
+            0
+          ]
+        },
+        "right": {
+          "isLeaf": false,
+          "featureIndex": 22,
+          "threshold": 0.5,
+          "classWeights": [
+            2.467742,
+            7.65
+          ],
+          "sampleCounts": [
+            3,
+            6
+          ],
+          "left": {
+            "isLeaf": true,
+            "classWeights": [
+              2.467742,
+              0
+            ],
+            "sampleCounts": [
+              3,
+              0
+            ]
+          },
+          "right": {
+            "isLeaf": true,
+            "classWeights": [
+              0,
+              7.65
+            ],
+            "sampleCounts": [
+              0,
+              6
+            ]
+          }
+        }
+      },
+      "right": {
+        "isLeaf": true,
+        "classWeights": [
+          0,
+          36.975
+        ],
+        "sampleCounts": [
+          0,
+          29
+        ]
+      }
+    }
+  ]
+}
